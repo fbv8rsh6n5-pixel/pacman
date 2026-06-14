@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cosmic Pacman</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Start Screen -->
+    <section id="screen-start" class="screen active">
+      <div class="panel center">
+        <h1 class="title">COSMIC<span>PACMAN</span></h1>
+        <p class="tagline">A space-themed Pacman adventure</p>
+        <button id="btn-start" class="btn big">▶ Start</button>
+      </div>
+    </section>
+
+    <!-- Level Selection -->
+    <section id="screen-levels" class="screen">
+      <div class="panel center">
+        <h2>Select a Level</h2>
+        <div class="level-grid">
+          <button class="level-btn" data-level="1">
+            <span class="lvl-num">Level 1</span>
+            <span class="lvl-sub">⭐ Stars Only</span>
+            <span class="lvl-tag">Beginner · Slow ghosts</span>
+          </button>
+          <button class="level-btn" data-level="2">
+            <span class="lvl-num">Level 2</span>
+            <span class="lvl-sub">⭐ Stars + 🪐 Planets</span>
+            <span class="lvl-tag">Intermediate · Power mode</span>
+          </button>
+          <button class="level-btn" data-level="3">
+            <span class="lvl-num">Level 3</span>
+            <span class="lvl-sub">⭐ + 🪐 + 🌀 Black Holes</span>
+            <span class="lvl-tag">Advanced · Fast ghosts</span>
+          </button>
+        </div>
+        <button id="btn-levels-back" class="btn ghost">← Back</button>
+      </div>
+    </section>
+
+    <!-- Booster Selection -->
+    <section id="screen-boosters" class="screen">
+      <div class="panel center">
+        <h2>Choose One Booster</h2>
+        <p class="tagline">Selected every time a level starts</p>
+        <div id="booster-list" class="booster-grid"></div>
+        <button id="btn-boosters-back" class="btn ghost">← Back</button>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="screen-game" class="screen">
+      <div id="hud">
+        <span id="hud-level" class="hud-item">Level 1</span>
+        <span class="hud-item">Score: <b id="hud-score">0</b></span>
+        <span id="hud-lives" class="hud-item">❤️❤️❤️</span>
+        <span id="hud-booster" class="hud-item">Booster</span>
+        <span id="hud-power" class="hud-item badge">⚡ POWER</span>
+        <span id="hud-freeze" class="hud-item badge">❄️ Ready</span>
+        <button id="btn-quit" class="btn ghost small">Quit</button>
+      </div>
+
+      <div id="canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+      </div>
+
+      <!-- Mobile controls -->
+      <div id="controls">
+        <div id="dpad">
+          <button id="btn-up" class="ctrl">▲</button>
+          <button id="btn-left" class="ctrl">◀</button>
+          <button id="btn-right" class="ctrl">▶</button>
+          <button id="btn-down" class="ctrl">▼</button>
+        </div>
+        <button id="btn-freeze" class="ctrl freeze">❄️</button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="screen-result" class="screen">
+      <div class="panel center">
+        <h2 id="result-title">Result</h2>
+        <p id="result-detail" class="result-detail"></p>
+        <button id="btn-result-back" class="btn big">← Level Selection</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="src/config.js"></script>
+  <script src="src/maze.js"></script>
+  <script src="src/movement.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/player.js"></script>
+  <script src="src/ghosts.js"></script>
+  <script src="src/boosters.js"></script>
+  <script src="src/collisions.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Bash(python3 -c ' *)",
+      "Bash(which node *)",
+      "Read(//usr/bin/**)",
+      "Read(//System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/JavaScriptCore.framework/**)",
+      "Read(//System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/**)",
+      "Bash(/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc /tmp/stub.js src/config.js src/maze.js src/movement.js src/input.js src/player.js src/ghosts.js src/boosters.js src/collisions.js -e ' *)",
+      "Bash(cat)",
+      "Bash(/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc /tmp/stub.js src/config.js src/maze.js src/movement.js src/input.js src/player.js src/ghosts.js src/boosters.js src/collisions.js src/game.js /tmp/rendertest.js)"
+    ]
+  }
+}
