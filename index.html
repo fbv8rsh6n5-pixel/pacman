@@ -62,11 +62,22 @@
         <span id="hud-booster" class="hud-item">Booster</span>
         <span id="hud-power" class="hud-item badge">⚡ POWER</span>
         <span id="hud-freeze" class="hud-item badge">❄️ Ready</span>
+        <button id="btn-pause" class="btn ghost small" title="Pause (P / Esc)">⏸</button>
         <button id="btn-quit" class="btn ghost small">Quit</button>
       </div>
 
       <div id="canvas-wrap">
         <canvas id="game-canvas"></canvas>
+
+        <!-- Pause overlay -->
+        <div id="pause-overlay">
+          <div class="pause-box">
+            <h2>Paused</h2>
+            <p class="tagline">Game is on hold</p>
+            <button id="btn-continue" class="btn big">▶ Continue</button>
+            <button id="btn-pause-quit" class="btn ghost">Quit to Levels</button>
+          </div>
+        </div>
       </div>
 
       <!-- Mobile controls -->

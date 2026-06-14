@@ -33,7 +33,7 @@ const LEVELS = {
     id: 2,
     name: "Level 2",
     subtitle: "Stars + Planets",
-    ghostSpeed: 2, // medium
+    ghostSpeed: 1.25, // medium
     pacmanSpeed: 2,
     hasPlanets: true,
     hasBlackHoles: false,
@@ -45,7 +45,7 @@ const LEVELS = {
     id: 3,
     name: "Level 3",
     subtitle: "Stars + Planets + Black Holes",
-    ghostSpeed: 3, // fastest
+    ghostSpeed: 1.5, // fastest
     pacmanSpeed: 2,
     hasPlanets: true,
     hasBlackHoles: true,

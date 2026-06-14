@@ -57,6 +57,13 @@ const UI = {
     }
   },
 
+  setPaused(paused) {
+    const overlay = document.getElementById("pause-overlay");
+    if (overlay) overlay.style.display = paused ? "flex" : "none";
+    const btn = document.getElementById("btn-pause");
+    if (btn) btn.textContent = paused ? "▶" : "⏸";
+  },
+
   showResult(result) {
     this.showScreen("screen-result");
     document.getElementById("result-title").textContent = result.won

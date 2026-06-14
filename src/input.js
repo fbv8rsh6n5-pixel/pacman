@@ -7,6 +7,7 @@ const Input = {
   freezePressed: false,
 
   _onFreeze: null, // optional callback set by the game
+  _onPause: null, // optional callback set by the game
 
   setDirection(dir) {
     this.requestedDir = dir;
@@ -15,6 +16,10 @@ const Input = {
   triggerFreeze() {
     this.freezePressed = true;
     if (this._onFreeze) this._onFreeze();
+  },
+
+  triggerPause() {
+    if (this._onPause) this._onPause();
   },
 
   init() {
@@ -47,6 +52,12 @@ const Input = {
         case " ":
         case "Spacebar":
           this.triggerFreeze();
+          e.preventDefault();
+          break;
+        case "p":
+        case "P":
+        case "Escape":
+          this.triggerPause();
           e.preventDefault();
           break;
       }

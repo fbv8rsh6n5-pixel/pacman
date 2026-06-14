@@ -42,6 +42,14 @@
       UI.showScreen("screen-levels");
     });
 
+    // Pause / continue
+    document.getElementById("btn-pause").addEventListener("click", () => game.togglePause());
+    document.getElementById("btn-continue").addEventListener("click", () => game.togglePause());
+    document.getElementById("btn-pause-quit").addEventListener("click", () => {
+      game.stop();
+      UI.showScreen("screen-levels");
+    });
+
     // Result -> level selection
     document.getElementById("btn-result-back").addEventListener("click", () => {
       UI.showScreen("screen-levels");

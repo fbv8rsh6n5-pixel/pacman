@@ -36,21 +36,39 @@ class Game {
 
     Input.requestedDir = null;
     Input.freezePressed = false;
+    Input._onPause = () => this.togglePause();
 
     this.running = true;
+    this.paused = false;
     this.lastTs = performance.now();
     this.acc = 0;
 
     UI.updateHUD(this);
+    UI.setPaused(false);
     requestAnimationFrame((ts) => this.loop(ts));
   }
 
   stop() {
     this.running = false;
+    this.paused = false;
+    UI.setPaused(false);
+  }
+
+  togglePause() {
+    if (!this.running) return;
+    this.paused = !this.paused;
+    this.acc = 0; // drop any buffered time so we don't fast-forward on resume
+    UI.setPaused(this.paused);
   }
 
   loop(ts) {
     if (!this.running) return;
+    if (this.paused) {
+      // Freeze simulation but keep the loop alive so we can resume cleanly.
+      this.lastTs = ts;
+      requestAnimationFrame((t) => this.loop(t));
+      return;
+    }
     let dt = ts - this.lastTs;
     this.lastTs = ts;
     if (dt > 100) dt = 100; // avoid spiral of death after tab switch
